@@ -226,6 +226,7 @@
       ariaDelete: '{name} 삭제',
       footerPrivacy: '입력한 내용은 서버로 전송되지 않으며, 브라우저 저장소나 쿠키도 쓰지 않습니다.',
       footerPrivacyLink: '개인정보',
+      footerTools: '다른 도구',
       footerCopy: '© 2026 인생영수증 · 하루를 계산하는 작은 도구',
       /* receipt */
       storeName: '인생백화점',
@@ -315,6 +316,7 @@
       ariaDelete: 'Remove {name}',
       footerPrivacy: 'Nothing you type is sent anywhere, and we use no browser storage or cookies.',
       footerPrivacyLink: 'Privacy',
+      footerTools: 'More tools',
       footerCopy: '© 2026 Life Receipt · a small tool for settling your day',
       /* receipt */
       storeName: 'LIFE RECEIPT',
