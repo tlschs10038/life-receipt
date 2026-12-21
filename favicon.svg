@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="인생 영수증">
+  <rect width="64" height="64" rx="14" fill="#1d1a15"/>
+  <path d="M19 11H45V53L40.5 50L36.25 53L32 50L27.75 53L23.5 50L19 53Z" fill="#fdfbf4"/>
+  <path d="M25 21H39M25 28H39M25 35H34" stroke="#1d1a15" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="40" r="3" fill="#c4452b"/>
+</svg>

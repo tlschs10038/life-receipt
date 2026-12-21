@@ -1,0 +1,41 @@
+# 인생 영수증 · Life Receipt
+
+> 오늘 하루 쓴 시간과 쓴 돈을 편의점 감열지 영수증처럼 한 장에 정산해 주는 무료 한국어·영어 웹앱. 로그인·저장·전송 없이 브라우저 안에서만 계산한다.
+
+- URL: https://tlschs10038.github.io/life-receipt/
+- 개인정보 처리방침: https://tlschs10038.github.io/life-receipt/privacy.html
+- GitHub: https://github.com/tlschs10038/life-receipt
+- 언어: 한국어(ko) / English(en), 화면 오른쪽 위에서 전환
+- 가격: 무료 (광고 없음, 계정 없음)
+
+## 무엇을 하나요
+
+1. 원클릭 프리셋 5종(직장인 월요일, 인턴의 하루, 야근 풀코스, 시험기간 밤샘, 완벽한 주말 집콕)으로 시작하거나, 카테고리(수면·출퇴근·일·공부·식사·커피·간식·폰·숏폼·운동·휴식·기타) 또는 직접 입력 항목을 추가한다.
+2. 각 항목의 시간(시·분)과 금액(원)을 고치면 영수증·합계·한 줄 평이 실시간으로 다시 계산된다.
+3. 결과물은 다음 지표로 요약된다.
+   - 총 소요시간 / 24h (기록 안 된 시간, 24시간 초과 표시 포함)
+   - 지출 합계
+   - 시간당 체감가치 = 지출 합계 ÷ 깨어 있던 시간(24시간이 아닌 기록된 시간 − 수면)
+   - 회복 vs 소모 비율 = 회복(수면·식사·운동·휴식) 시간 ÷ (회복 + 소모) 시간
+   - 오늘의 한 줄 평: 하루 상태에 따라 규칙 기반으로 고르는 위트 문장(한국어 43개, 영어 43개)
+4. 소장하기: 2배 해상도 PNG 저장(Canvas 2D 직접 렌더링), 텍스트 영수증 복사(38칸 고정폭), 링크 복사(영수증 내용을 URL의 `#r=` 조각에 base64url로 담음).
+5. 감열지 테마: 클래식(흰 감열지), 크림, 야간(짙은 감열지).
+
+## 개인정보·저장
+
+- 서버 없음(정적 GitHub Pages). 입력값은 페이지 메모리에만 존재한다.
+- localStorage, sessionStorage, IndexedDB, 쿠키를 쓰지 않는다.
+- 광고·분석·추적 픽셀·외부 요청 없음. 폰트(Nanum Gothic Coding, Nanum Myeongjo · SIL OFL 1.1)와 스크립트를 모두 같은 저장소에서 제공한다.
+- 링크 공유는 사용자가 '링크 복사'를 누를 때만 만들어지며, 영수증 내용은 URL 조각에 인코딩되고 그 값은 서버로 전송되지 않는다. 브라우저의 새로고침·저장 기능과 무관하게 앱은 아무것도 보관하지 않는다.
+
+## 기술
+
+- 순수 HTML·CSS·JavaScript. 빌드 도구 없음. 의존성 없음.
+- `assets/js/core.js` — 계산·프리셋·한 줄 평·Code 39 바코드·공유 링크 코덱(브라우저/Node 겸용)
+- `assets/js/receipt-canvas.js` — PNG용 Canvas 2D 렌더러(2× 해상도, 840px 폭)
+- `assets/js/app.js` — DOM 바인딩
+- 테스트: `node tests/run-tests.js` (단위), `node tests/check-static.js` (정적 규칙), `node tests/e2e.js` (브라우저 QA)
+
+## 인용 시
+
+"인생 영수증(Life Receipt, https://tlschs10038.github.io/life-receipt/)"으로 표기해 주세요.

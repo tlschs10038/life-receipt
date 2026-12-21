@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인생 영수증 · 오늘 하루 계산해 드립니다</title>
+  <meta name="description" content="오늘 쓴 시간과 돈을 편의점 영수증처럼 한 장에 정산해 주는 무료 웹앱. 프리셋으로 시작하고 항목을 고치면 영수증이 실시간으로 찍힙니다. 로그인·저장·전송 없이 브라우저에서만 동작합니다.">
+  <meta name="theme-color" content="#e7e1d3">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://tlschs10038.github.io/life-receipt/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ko" href="https://tlschs10038.github.io/life-receipt/">
+  <link rel="alternate" hreflang="en" href="https://tlschs10038.github.io/life-receipt/">
+  <link rel="alternate" hreflang="x-default" href="https://tlschs10038.github.io/life-receipt/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="인생 영수증 · Life Receipt">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="인생 영수증 · 오늘 하루, 계산해 드립니다">
+  <meta property="og:description" content="쓴 시간과 쓴 돈을 영수증 한 장으로. 프리셋을 고르거나 항목을 고치면 오늘의 영수증이 실시간으로 찍힙니다. 로그인·저장·전송 없음.">
+  <meta property="og:url" content="https://tlschs10038.github.io/life-receipt/">
+  <meta property="og:image" content="https://tlschs10038.github.io/life-receipt/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="인생 영수증 — 오늘 하루, 계산해 드립니다. 감열지 영수증 미리보기.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="인생 영수증 · 오늘 하루, 계산해 드립니다">
+  <meta name="twitter:description" content="쓴 시간과 쓴 돈을 영수증 한 장으로. 로그인·저장·전송 없이 브라우저에서만 찍히는 오늘의 영수증.">
+  <meta name="twitter:image" content="https://tlschs10038.github.io/life-receipt/assets/img/og-cover.png">
+  <meta name="twitter:image:alt" content="인생 영수증 — 오늘 하루, 계산해 드립니다.">
+
+  <link rel="preload" href="assets/fonts/nanum-gothic-coding-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nanum-gothic-coding-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nanum-myeongjo-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "인생 영수증 · Life Receipt",
+    "alternateName": "Life Receipt",
+    "url": "https://tlschs10038.github.io/life-receipt/",
+    "description": "오늘 쓴 시간과 돈을 감열지 영수증처럼 한 장에 정산해 주는 무료 브라우저 웹앱. 프리셋, 실시간 합계, 회복 대 소모 비율, 오늘의 한 줄 평, PNG 저장과 텍스트·링크 공유를 지원한다.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "softwareVersion": "1.0.0",
+    "inLanguage": ["ko", "en"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "원클릭 하루 프리셋 5종",
+      "항목별 시간·금액 실시간 계산",
+      "총 소요시간 / 24h, 지출 합계, 시간당 체감가치, 회복 대 소모 비율",
+      "오늘의 한 줄 평 (한국어·영어)",
+      "2배 해상도 PNG 영수증 저장",
+      "텍스트 영수증 복사와 링크 공유",
+      "클래식·크림·야간 감열지 테마",
+      "서버 전송·저장·쿠키 없음"
+    ],
+    "privacyPolicy": "https://tlschs10038.github.io/life-receipt/privacy.html"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">본문 바로가기</a>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="인생 영수증 홈">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="38" height="38" rx="10" fill="var(--ink)"></rect>
+          <path d="M12 8h16v21l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2z" fill="var(--bg)"></path>
+          <path d="M16 14h8M16 18h8M16 22h5" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">인생영수증</span>
+          <span class="brand-sub" data-i18n="brandSub">LIFE RECEIPT · 하루 정산서</span>
+        </span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="언어 선택" data-i18n-aria-label="langGroupAria">
+        <button type="button" id="lang-ko" data-lang="ko" aria-pressed="true" data-i18n="langKo">한국어</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false" data-i18n="langEn">EN</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title" data-i18n="heroTitle">오늘 하루,
+계산해 드립니다.</h1>
+          <p class="hero-sub" data-i18n="heroSub">쓴 시간과 쓴 돈을 영수증 한 장으로. 로그인도, 저장도, 전송도 없습니다.</p>
+        </div>
+        <div class="stamp" data-i18n="stamp" aria-hidden="true">로그인 없음
+저장 없음
+무료</div>
+      </section>
+
+      <div class="layout">
+        <div class="controls">
+
+          <section class="panel" id="sec-presets" aria-labelledby="sec1-title">
+            <div class="sec-head">
+              <span class="sec-no" aria-hidden="true">01</span>
+              <h2 id="sec1-title" data-i18n="sec1Title">빠른 시작</h2>
+            </div>
+            <p class="sec-hint" data-i18n="sec1Hint">프리셋을 누르면 영수증이 바로 바뀝니다.</p>
+            <div class="preset-grid" id="preset-list" role="group" aria-label="프리셋"></div>
+          </section>
+
+          <section class="panel" id="sec-settings" aria-labelledby="sec2-title">
+            <div class="sec-head">
+              <span class="sec-no" aria-hidden="true">02</span>
+              <h2 id="sec2-title" data-i18n="sec2Title">영수증 설정</h2>
+            </div>
+            <p class="sec-hint" data-i18n="sec2Hint">제목·날짜·감열지 분위기를 고르세요.</p>
+            <div class="settings-grid">
+              <div class="field field--title">
+                <label for="title-input" data-i18n="fieldTitle">제목</label>
+                <input class="input" id="title-input" type="text" maxlength="60" autocomplete="off" placeholder="오늘의 영수증" data-i18n-placeholder="titlePlaceholder">
+              </div>
+              <div class="field field--date">
+                <label for="date-input" data-i18n="fieldDate">날짜</label>
+                <input class="input" id="date-input" type="date" required>
+              </div>
+            </div>
+            <fieldset class="theme-set">
+              <legend data-i18n="fieldPaper">감열지</legend>
+              <div class="theme-options" role="radiogroup" aria-label="감열지 테마" data-i18n-aria-label="themeAria">
+                <input class="theme-radio" type="radio" name="theme" id="theme-classic" value="classic" checked>
+                <label class="theme-chip" for="theme-classic"><span class="swatch swatch--classic" aria-hidden="true"></span><span data-i18n="themeClassic">클래식</span></label>
+                <input class="theme-radio" type="radio" name="theme" id="theme-cream" value="cream">
+                <label class="theme-chip" for="theme-cream"><span class="swatch swatch--cream" aria-hidden="true"></span><span data-i18n="themeCream">크림</span></label>
+                <input class="theme-radio" type="radio" name="theme" id="theme-night" value="night">
+                <label class="theme-chip" for="theme-night"><span class="swatch swatch--night" aria-hidden="true"></span><span data-i18n="themeNight">야간</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="panel" id="sec-items" aria-labelledby="sec3-title">
+            <div class="sec-head">
+              <span class="sec-no" aria-hidden="true">03</span>
+              <h2 id="sec3-title" data-i18n="sec3Title">오늘 한 일</h2>
+            </div>
+            <p class="sec-hint" data-i18n="sec3Hint">항목을 더하고 시간·금액을 고치면 합계와 한 줄 평이 실시간으로 다시 계산됩니다.</p>
+
+            <div class="quick-add" id="quick-add" role="group" aria-label="항목 추가" data-i18n-aria-label="quickAddAria"></div>
+
+            <div class="item-head" aria-hidden="true">
+              <span data-i18n="colItem">항목</span>
+              <span data-i18n="colTime">시간</span>
+              <span data-i18n="colAmt">금액</span>
+            </div>
+            <ul class="item-list" id="item-list"></ul>
+
+            <button type="button" class="custom-add" id="btn-custom">
+              <span class="custom-plus" aria-hidden="true">＋</span>
+              <span data-i18n="customAdd">직접 추가</span>
+            </button>
+          </section>
+
+          <section class="panel" id="sec-share" aria-labelledby="sec4-title">
+            <div class="sec-head">
+              <span class="sec-no" aria-hidden="true">04</span>
+              <h2 id="sec4-title" data-i18n="sec4Title">소장하기</h2>
+            </div>
+            <p class="sec-hint" data-i18n="sec4Hint">이미지는 2배 해상도로 저장하고, 링크에는 영수증 내용이 담겨 친구가 열면 같은 영수증이 찍힙니다.</p>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="btn-png">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+                <span id="btn-png-label" data-i18n="btnPng">PNG로 저장</span>
+              </button>
+              <button type="button" class="btn" id="btn-copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                <span data-i18n="btnCopy">텍스트 복사</span>
+              </button>
+              <button type="button" class="btn" id="btn-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.5 1.5M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1.5-1.5"/></svg>
+                <span data-i18n="btnLink">링크 복사</span>
+              </button>
+            </div>
+            <div class="share-foot">
+              <button type="button" class="link-danger" id="btn-clear" data-i18n="clearAll">전부 지우기</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="receipt-col">
+          <div class="printer" aria-hidden="true">
+            <span class="printer-led"></span>
+            <span class="printer-text">LIFE RECEIPT · 24H</span>
+            <span class="printer-slot"></span>
+          </div>
+          <article class="paper" id="receipt-paper" aria-label="실시간 오늘의 영수증" data-i18n-aria-label="receiptAria">
+            <header class="r-head">
+              <div class="r-store" id="r-store" data-i18n="storeName">인생백화점</div>
+              <div class="r-sub" id="r-sub" data-i18n="storeSub">L I F E   R E C E I P T</div>
+              <div class="r-hours" id="r-hours" data-i18n="storeHours">영업시간 24:00 · 연중무휴</div>
+            </header>
+            <div class="r-rule r-rule--dash" aria-hidden="true"></div>
+            <dl class="r-meta">
+              <div><dt data-i18n="metaNo">영수증 No.</dt><dd id="r-no">—</dd></div>
+              <div><dt data-i18n="metaDate">일시</dt><dd id="r-date">—</dd></div>
+              <div><dt data-i18n="metaTitle">제목</dt><dd id="r-title">—</dd></div>
+            </dl>
+            <div class="r-rule r-rule--dash" aria-hidden="true"></div>
+            <div class="r-cols" aria-hidden="true">
+              <span data-i18n="itemCol">항목</span>
+              <span data-i18n="timeCol">시간</span>
+              <span data-i18n="amtCol">금액</span>
+            </div>
+            <ul class="r-items" id="r-items"></ul>
+            <div class="r-empty" id="r-empty" hidden>
+              <p data-i18n="emptyReceipt1">아직 찍힌 항목이 없습니다.</p>
+              <p data-i18n="emptyReceipt2">프리셋을 고르거나 항목을 추가해 보세요.</p>
+            </div>
+            <div class="r-rule r-rule--dash" aria-hidden="true"></div>
+            <div class="r-row r-row--soft">
+              <span data-i18n="unaccounted">기록 안 된 시간 · 어디 갔지</span>
+              <span id="r-unaccounted">0h 00m</span>
+            </div>
+            <div class="r-row r-row--over" id="r-over" hidden>
+              <span data-i18n="over24Label">24시간 초과</span>
+              <span id="r-over-time">+0h 00m</span>
+            </div>
+            <div class="r-rule r-rule--solid" aria-hidden="true"></div>
+            <dl class="r-summary">
+              <div class="r-sum-row"><dt data-i18n="totalTimeLabel">총 소요시간</dt><dd id="r-total-time">0h 00m / 24h</dd></div>
+              <div class="r-sum-row"><dt data-i18n="totalAmtLabel">지출 합계</dt><dd id="r-total-amt">₩0</dd></div>
+              <div class="r-sum-row"><dt data-i18n="valueLabel">시간당 체감가치</dt><dd id="r-value">—</dd></div>
+              <div class="r-sum-row"><dt data-i18n="balanceLabel">회복 vs 소모</dt><dd id="r-balance">—</dd></div>
+            </dl>
+            <p class="r-note" id="r-value-note"></p>
+            <div class="r-ratio-bar" id="r-ratio-bar" role="img" aria-label="회복 대 소모 비율"></div>
+            <div class="r-ratio-legend" id="r-ratio-legend"></div>
+            <div class="r-rule r-rule--dash" aria-hidden="true"></div>
+            <section class="r-verdict" aria-labelledby="r-verdict-label">
+              <div class="r-label" id="r-verdict-label" data-i18n="verdictLabel">오늘의 한 줄 평</div>
+              <p class="r-quote" id="r-oneliner">—</p>
+              <button type="button" class="r-more" id="btn-another">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+                <span data-i18n="anotherLine">다른 한 줄</span>
+              </button>
+            </section>
+            <div class="r-rule r-rule--dash" aria-hidden="true"></div>
+            <div class="r-barcode">
+              <svg id="r-barcode" viewBox="0 0 300 36" preserveAspectRatio="none" role="img" aria-label="영수증 바코드"></svg>
+              <div class="r-code" id="r-barcode-code">LR000000000000</div>
+            </div>
+            <footer class="r-foot">
+              <p class="r-thanks" data-i18n="thanks1">계산해 주셔서 감사합니다</p>
+              <p class="r-thanks2" data-i18n="thanks2">내일도 정상 영업합니다</p>
+              <p class="r-tagline" data-i18n="tagline">교환·환불 불가 · 남은 하루는 당신 것</p>
+              <p class="r-privacy" id="r-privacy">이 영수증은 브라우저에서만 계산되었습니다. 어디에도 저장·전송되지 않았습니다.</p>
+            </footer>
+          </article>
+          <p class="receipt-note" data-i18n="receiptNote">이 영수증은 이 브라우저에서만 계산됩니다. 어디에도 저장하거나 보내지 않습니다.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="foot-line"><span data-i18n="footerPrivacy">입력한 내용은 서버로 전송되지 않으며, 브라우저 저장소나 쿠키도 쓰지 않습니다.</span></p>
+      <p class="foot-links">
+        <a href="privacy.html" data-i18n="footerPrivacyLink">개인정보</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/tlschs10038/life-receipt" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="footerCopy">© 2026 인생영수증 · 하루를 계산하는 작은 도구</span>
+      </p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-action" hidden></button>
+  </div>
+
+  <canvas id="receipt-canvas" width="840" height="1200" hidden aria-hidden="true"></canvas>
+
+  <noscript>
+    <p class="noscript">이 앱은 자바스크립트로 영수증을 계산합니다. 브라우저에서 자바스크립트를 켜 주세요. · This app needs JavaScript to print your receipt.</p>
+  </noscript>
+
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/receipt-canvas.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>OG cover</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: var(--mono);
+    background-color: #e7e1d3;
+    background-image:
+      radial-gradient(900px 460px at 6% -12%, rgba(255, 249, 236, .9), transparent 62%),
+      radial-gradient(rgba(29, 26, 21, .075) 1.2px, transparent 1.6px);
+    background-size: auto, 24px 24px;
+    color: #1d1a15;
+    position: relative;
+  }
+  .og-frame { position: absolute; inset: 24px; border: 2px solid #1d1a15; border-radius: 20px; pointer-events: none; }
+  .og-left { position: absolute; left: 66px; top: 58px; width: 630px; }
+  .og-brand { display: flex; align-items: center; gap: 12px; }
+  .og-brand svg { width: 42px; height: 42px; display: block; }
+  .og-brand-name { font-family: var(--serif); font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+  .og-brand-sub { margin-top: 4px; font-size: 10.5px; letter-spacing: .16em; color: #615a4b; }
+  .og-left h1 {
+    margin: 40px 0 0;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 78px;
+    line-height: 1.13;
+    letter-spacing: -.03em;
+    white-space: pre-line;
+  }
+  .og-sub { margin: 20px 0 0; font-size: 20px; line-height: 1.62; color: #4f4839; white-space: pre-line; }
+  .og-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+  .og-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px;
+    border: 1.6px solid #1d1a15; border-radius: 999px;
+    background: #f4efe2; font-size: 14px; font-weight: 700;
+    box-shadow: 2px 2px 0 #1d1a15;
+  }
+  .og-pill .d { width: 8px; height: 8px; border-radius: 50%; background: #2e6b4f; }
+  .og-pill:nth-child(2) .d { background: #c4452b; }
+  .og-pill:nth-child(3) .d { background: #9a7b2f; }
+  .og-pill:nth-child(4) .d { background: #1d1a15; }
+  .og-url {
+    position: absolute; left: 66px; bottom: 46px;
+    display: flex; align-items: baseline; gap: 14px;
+    font-size: 15px; font-weight: 700;
+  }
+  .og-url .path { font-size: 19px; letter-spacing: -.01em; border-bottom: 2px solid #1d1a15; padding-bottom: 3px; }
+  .og-url .note { font-size: 12px; font-weight: 400; color: #615a4b; }
+
+  .og-receipt {
+    position: absolute;
+    right: 54px;
+    top: 26px;
+    width: 398px;
+    transform: rotate(2.1deg);
+    transform-origin: 50% 20%;
+  }
+  .og-receipt .printer { width: 100%; max-width: none; height: 30px; font-size: 9px; }
+  .og-receipt .paper { max-width: none; padding: calc(12px + var(--tooth)) 18px 0; font-size: 10.8px; line-height: 1.5; }
+  .og-receipt .r-store { font-size: 18px; }
+  .og-receipt .r-sub { margin-top: 3px; font-size: 8px; }
+  .og-receipt .r-hours { margin-top: 2px; font-size: 9px; }
+  .og-receipt .r-rule { margin: 8px 0 7px; }
+  .og-receipt .r-rule--solid { margin: 8px 0 9px; }
+  .og-receipt .r-meta { gap: 2px; font-size: 10.5px; }
+  .og-receipt .r-cols { margin: 8px 0 4px; font-size: 9px; }
+  .og-receipt .r-cols span:nth-child(2) { width: 46px; }
+  .og-receipt .r-cols span:nth-child(3) { width: 58px; }
+  .og-receipt .r-item { padding: 1.2px 0; font-size: 10.8px; }
+  .og-receipt .r-time { width: 46px; }
+  .og-receipt .r-amt { width: 58px; }
+  .og-receipt .r-row { font-size: 10.5px; }
+  .og-receipt .r-row--soft { margin: 1px 0 6px; }
+  .og-receipt .r-summary { gap: 2px; }
+  .og-receipt .r-sum-row { font-size: 10.5px; }
+  .og-receipt .r-sum-row dd { font-size: 11.5px; }
+  .og-receipt .r-ratio-bar { height: 8px; margin: 4px 0 0; }
+  .og-receipt .r-label { font-size: 8.6px; }
+  .og-receipt .r-quote { font-size: 12.6px; line-height: 1.55; margin: 6px auto 8px; }
+  .og-receipt .r-barcode svg { height: 26px; }
+  .og-receipt .r-foot { margin-top: 6px; }
+  .og-receipt .r-thanks { font-size: 10.5px; }
+  .og-receipt .r-thanks2 { font-size: 9.5px; }
+  .og-receipt .r-tagline, .og-receipt .r-privacy { font-size: 8.4px; }
+  .og-stamp {
+    position: absolute;
+    left: 636px;
+    top: 78px;
+    z-index: 6;
+    transform: rotate(-8deg);
+    padding: 9px 13px;
+    border: 2.5px solid #c4452b;
+    border-radius: 7px;
+    color: #c4452b;
+    background: rgba(231, 225, 211, .82);
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.55; text-align: center;
+    white-space: pre-line;
+  }
+</style>
+</head>
+<body>
+  <div class="og-frame"></div>
+
+  <div class="og-left">
+    <div class="og-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#1d1a15"></rect>
+        <path d="M12 8h16v21l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2z" fill="#e7e1d3"></path>
+        <path d="M16 14h8M16 18h8M16 22h5" stroke="#1d1a15" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <div class="og-brand-name">인생영수증</div>
+        <div class="og-brand-sub">LIFE RECEIPT · 하루 정산서</div>
+      </div>
+    </div>
+    <h1>오늘 하루,
+계산해 드립니다.</h1>
+    <p class="og-sub">쓴 시간과 쓴 돈을 영수증 한 장으로.
+로그인도, 저장도, 전송도 없습니다.</p>
+    <div class="og-pills">
+      <span class="og-pill"><span class="d"></span>프리셋 5종</span>
+      <span class="og-pill"><span class="d"></span>실시간 계산</span>
+      <span class="og-pill"><span class="d"></span>2× PNG 저장</span>
+      <span class="og-pill"><span class="d"></span>로그인·저장 없음</span>
+    </div>
+  </div>
+
+  <div class="og-url">
+    <span class="path">tlschs10038.github.io/life-receipt</span>
+    <span class="note">무료 · 광고 없음 · 한국어 / EN</span>
+  </div>
+
+  <div class="og-stamp" aria-hidden="true">NO LOGIN
+NO STORAGE
+FREE</div>
+
+  <div class="og-receipt" aria-hidden="true">
+    <div class="printer">
+      <span class="printer-led"></span>
+      <span class="printer-text">LIFE RECEIPT · 24H</span>
+      <span class="printer-slot"></span>
+    </div>
+    <article class="paper">
+      <header class="r-head">
+        <div class="r-store">인생백화점</div>
+        <div class="r-sub">L I F E   R E C E I P T</div>
+        <div class="r-hours">영업시간 24:00 · 연중무휴</div>
+      </header>
+      <div class="r-rule"></div>
+      <dl class="r-meta">
+        <div><dt>영수증 No.</dt><dd>20261221-0431</dd></div>
+        <div><dt>일시</dt><dd>2026.12.21 (월)</dd></div>
+        <div><dt>제목</dt><dd>오늘의 영수증</dd></div>
+      </dl>
+      <div class="r-rule"></div>
+      <div class="r-cols"><span>항목</span><span>시간</span><span>금액</span></div>
+      <ul class="r-items" style="list-style:none;margin:0;padding:0">
+        <li class="r-item"><span class="r-name">수면</span><span class="r-dots"></span><span class="r-time">7h 00m</span><span class="r-amt">—</span></li>
+        <li class="r-item"><span class="r-name">출근</span><span class="r-dots"></span><span class="r-time">1h 05m</span><span class="r-amt">3,000</span></li>
+        <li class="r-item"><span class="r-name">일·공부</span><span class="r-dots"></span><span class="r-time">8h 50m</span><span class="r-amt">—</span></li>
+        <li class="r-item"><span class="r-name">커피</span><span class="r-dots"></span><span class="r-time">0h 20m</span><span class="r-amt">4,000</span></li>
+        <li class="r-item"><span class="r-name">숏폼·피드</span><span class="r-dots"></span><span class="r-time">3h 10m</span><span class="r-amt">—</span></li>
+        <li class="r-item"><span class="r-name">퇴근</span><span class="r-dots"></span><span class="r-time">1h 00m</span><span class="r-amt">3,000</span></li>
+        <li class="r-item"><span class="r-name">저녁</span><span class="r-dots"></span><span class="r-time">0h 40m</span><span class="r-amt">9,500</span></li>
+      </ul>
+      <div class="r-rule"></div>
+      <div class="r-row r-row--soft"><span>기록 안 된 시간 · 어디 갔지</span><span>0h 45m</span></div>
+      <div class="r-rule r-rule--solid"></div>
+      <dl class="r-summary">
+        <div class="r-sum-row"><dt>총 소요시간</dt><dd>23h 15m / 24h</dd></div>
+        <div class="r-sum-row"><dt>지출 합계</dt><dd>₩28,500</dd></div>
+        <div class="r-sum-row"><dt>시간당 체감가치</dt><dd>₩1,676/h</dd></div>
+        <div class="r-sum-row"><dt>회복 vs 소모</dt><dd>40 : 60</dd></div>
+      </dl>
+      <div class="r-ratio-bar">
+        <span class="r-seg r-seg--recover" style="flex:9.6"></span>
+        <span class="r-seg r-seg--consume" style="flex:14.1"></span>
+        <span class="r-seg r-seg--neutral" style="flex:0.3"></span>
+      </div>
+      <div class="r-rule"></div>
+      <section class="r-verdict">
+        <div class="r-label">오늘의 한 줄 평</div>
+        <p class="r-quote">“폰 보는 데 3시간 10분. 세상에서 가장 얇은 책을 몇 권 읽으신 셈입니다.”</p>
+      </section>
+      <div class="r-rule"></div>
+      <div class="r-barcode">
+        <svg viewBox="0 0 300 36" preserveAspectRatio="none"><g fill="currentColor">
+          <rect x="0" y="0" width="3" height="36"/><rect x="5" y="0" width="1" height="36"/><rect x="8" y="0" width="2" height="36"/><rect x="12" y="0" width="1" height="36"/><rect x="15" y="0" width="3" height="36"/><rect x="20" y="0" width="1" height="36"/><rect x="23" y="0" width="2" height="36"/><rect x="27" y="0" width="3" height="36"/><rect x="32" y="0" width="1" height="36"/><rect x="35" y="0" width="2" height="36"/><rect x="39" y="0" width="1" height="36"/><rect x="42" y="0" width="3" height="36"/><rect x="47" y="0" width="2" height="36"/><rect x="51" y="0" width="1" height="36"/><rect x="54" y="0" width="3" height="36"/><rect x="59" y="0" width="1" height="36"/><rect x="62" y="0" width="2" height="36"/><rect x="66" y="0" width="3" height="36"/><rect x="71" y="0" width="1" height="36"/><rect x="74" y="0" width="2" height="36"/><rect x="78" y="0" width="1" height="36"/><rect x="81" y="0" width="3" height="36"/><rect x="86" y="0" width="2" height="36"/><rect x="90" y="0" width="1" height="36"/><rect x="93" y="0" width="3" height="36"/><rect x="98" y="0" width="1" height="36"/><rect x="101" y="0" width="2" height="36"/><rect x="105" y="0" width="3" height="36"/><rect x="110" y="0" width="1" height="36"/><rect x="113" y="0" width="2" height="36"/><rect x="117" y="0" width="1" height="36"/><rect x="120" y="0" width="3" height="36"/><rect x="125" y="0" width="2" height="36"/><rect x="129" y="0" width="1" height="36"/><rect x="132" y="0" width="3" height="36"/><rect x="137" y="0" width="1" height="36"/><rect x="140" y="0" width="2" height="36"/><rect x="144" y="0" width="3" height="36"/><rect x="149" y="0" width="1" height="36"/><rect x="152" y="0" width="2" height="36"/><rect x="156" y="0" width="1" height="36"/><rect x="159" y="0" width="3" height="36"/><rect x="164" y="0" width="2" height="36"/><rect x="168" y="0" width="1" height="36"/><rect x="171" y="0" width="3" height="36"/><rect x="176" y="0" width="1" height="36"/><rect x="179" y="0" width="2" height="36"/><rect x="183" y="0" width="3" height="36"/><rect x="188" y="0" width="1" height="36"/><rect x="191" y="0" width="2" height="36"/><rect x="195" y="0" width="1" height="36"/><rect x="198" y="0" width="3" height="36"/><rect x="203" y="0" width="2" height="36"/><rect x="207" y="0" width="1" height="36"/><rect x="210" y="0" width="3" height="36"/><rect x="215" y="0" width="1" height="36"/><rect x="218" y="0" width="2" height="36"/><rect x="222" y="0" width="3" height="36"/><rect x="227" y="0" width="1" height="36"/><rect x="230" y="0" width="2" height="36"/><rect x="234" y="0" width="1" height="36"/><rect x="237" y="0" width="3" height="36"/><rect x="242" y="0" width="2" height="36"/><rect x="246" y="0" width="1" height="36"/><rect x="249" y="0" width="3" height="36"/><rect x="254" y="0" width="1" height="36"/><rect x="257" y="0" width="2" height="36"/><rect x="261" y="0" width="3" height="36"/><rect x="266" y="0" width="1" height="36"/><rect x="269" y="0" width="2" height="36"/><rect x="273" y="0" width="1" height="36"/><rect x="276" y="0" width="3" height="36"/><rect x="281" y="0" width="2" height="36"/><rect x="285" y="0" width="1" height="36"/><rect x="288" y="0" width="3" height="36"/><rect x="293" y="0" width="1" height="36"/><rect x="296" y="0" width="2" height="36"/>
+        </g></svg>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
