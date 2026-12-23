@@ -481,6 +481,10 @@
 
   function addItem(catId, opts) {
     opts = opts || {};
+    if (state.items.length >= LR.MAX_ITEMS) {
+      showToast(tf('toastLimit', { max: LR.MAX_ITEMS }));
+      return;
+    }
     var item = LR.makeItem(catId, nextId());
     state.items.push(item);
     activePreset = null;

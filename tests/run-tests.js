@@ -355,6 +355,8 @@ describe('share codec');
   eq(san.theme, 'classic', 'unknown theme falls back');
   eq(san.lang, 'ko', 'unknown lang falls back');
   eq(san.items.length, LR.MAX_ITEMS, 'item list capped');
+  ok(typeof LR.TEXT.ko.toastLimit === 'string' && LR.TEXT.ko.toastLimit.includes('{max}'), 'toastLimit ko');
+  ok(typeof LR.TEXT.en.toastLimit === 'string' && LR.TEXT.en.toastLimit.includes('{max}'), 'toastLimit en');
   eq(san.items[0].labelKey, null, 'unknown labelKey dropped');
   eq(san.items[0].label.length, LR.MAX_LABEL, 'label clamped');
   eq(san.items[0].minutes, LR.MAX_MINUTES_ITEM, 'minutes clamped');
@@ -465,6 +467,20 @@ describe('buildTextReceipt');
   ok(koIntern.includes('0h 00m'), 'unaccounted line');
   ok(/[█ ]{20,}/.test(koIntern), 'ascii barcode line');
   ok(koIntern.includes('L R 2 0 2 6 1 2 2 1'), 'barcode code spaced');
+
+  // 줄바꿈 품질: 낱말(공백) 경계에서 접히고, 구두점이나 시간값이 홀로 남지 않는다.
+  const wrapped = LR.wrapDisplay('프리셋을 고르거나 항목을 추가해 보세요.', W);
+  eq(wrapped.length, 2, 'empty guidance wraps to two lines');
+  eq(wrapped[1], '보세요.', 'punctuation stays with its word');
+  ok(wrapped.every(l => LR.dispWidth(l) <= W), 'wrapped lines fit');
+  const privacy = LR.wrapDisplay(LR.TEXT.ko.privacy1, W);
+  ok(privacy.every(l => LR.dispWidth(l) <= W) && privacy.every(l => !/^[.·,]/.test(l)), 'privacy line breaks at a word');
+  const emptyText = LR.buildTextReceipt(stateWith([]), 'ko', {});
+  ok(!emptyText.split('\n').some(l => /^\s*\.\s*$/.test(l)), 'no lone punctuation line');
+  ok(emptyText.includes('회복 0h 00m · 소모 0h 00m') && emptyText.includes('중립 0h 00m'), 'legend segments stay intact');
+  const enText = LR.buildTextReceipt(stateWith([]), 'en', {});
+  ok(!enText.split('\n').some(l => /^\s*[.·,]\s*$/.test(l)), 'no lone punctuation line (en)');
+  ok(enText.includes('Recovery 0h 00m · Burn 0h 00m') && enText.includes('Neutral 0h 00m'), 'legend segments intact (en)');
 }
 
 /* ------------------------------------------------------------------ */

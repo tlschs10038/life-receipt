@@ -214,6 +214,7 @@
       toastLink: '링크를 복사했어요',
       toastCleared: '영수증을 비웠어요',
       toastDeleted: '항목을 삭제했어요',
+      toastLimit: '항목은 최대 {max}개까지 넣을 수 있어요',
       toastUndo: '되돌리기',
       toastRestored: '되돌렸어요',
       toastCopyFail: '복사가 막혔어요. 직접 선택해서 복사해 주세요.',
@@ -304,6 +305,7 @@
       toastLink: 'Link copied',
       toastCleared: 'Receipt cleared',
       toastDeleted: 'Item removed',
+      toastLimit: 'You can add up to {max} items',
       toastUndo: 'Undo',
       toastRestored: 'Restored',
       toastCopyFail: 'Copy was blocked. Please select and copy manually.',
@@ -712,7 +714,9 @@
         var cw = charW(ch);
         if (lw + cw > maxWidth && line !== '') {
           var sp = line.lastIndexOf(' ');
-          if (sp > 0 && /[A-Za-z0-9]/.test(ch)) {
+          // Prefer a word/space boundary for every script (Korean included) so a
+          // punctuation mark or a syllable never spills onto a line of its own.
+          if (sp > 0) {
             lines.push(line.slice(0, sp));
             line = line.slice(sp + 1) + ch;
           } else {
@@ -968,6 +972,21 @@
       var wrapped = wrapDisplay(text, W);
       for (var k = 0; k < wrapped.length; k++) out.push(centerW(wrapped[k], W));
     }
+    // Pack whole segments (e.g. "회복 10h 30m") into centered lines so a label
+    // and its time never split across lines.
+    function centeredPacked(parts, sep) {
+      var line = '';
+      for (var k = 0; k < parts.length; k++) {
+        var candidate = line === '' ? parts[k] : line + sep + parts[k];
+        if (line !== '' && dispWidth(candidate) > W) {
+          centered(line);
+          line = parts[k];
+        } else {
+          line = candidate;
+        }
+      }
+      if (line !== '') centered(line);
+    }
     out.push(ruleDouble);
     centered(T.storeName);
     centered(T.storeSub);
@@ -1007,7 +1026,10 @@
     if (recCells + conCells > cells) conCells = Math.max(0, cells - recCells);
     var neuCells = Math.max(0, cells - recCells - conCells);
     out.push(centerW('[' + '#'.repeat(recCells) + '+'.repeat(conCells) + '.'.repeat(neuCells) + '] ' + (R.metrics.recoverPct == null ? '—' : R.metrics.recoverPct + ':' + R.metrics.consumePct), W));
-    centered(T.legendRecover + ' ' + fmtHM(R.ratio.recoverMinutes) + ' · ' + T.legendConsume + ' ' + fmtHM(R.ratio.consumeMinutes) + ' · ' + T.legendNeutral + ' ' + fmtHM(R.ratio.neutralMinutes));
+    centeredPacked(
+      [T.legendRecover + ' ' + fmtHM(R.ratio.recoverMinutes), T.legendConsume + ' ' + fmtHM(R.ratio.consumeMinutes), T.legendNeutral + ' ' + fmtHM(R.ratio.neutralMinutes)],
+      ' · '
+    );
     out.push(ruleDash);
     centered(T.verdictLabel);
     centered(R.oneLiner.quoted);
